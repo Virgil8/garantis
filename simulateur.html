@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nos offres – Garant'is</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    .nav-overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.4);
+      backdrop-filter:blur(2px);
+      z-index:80;
+      display:none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-text">
+          <div class="brand-name">Garant'is</div>
+          <div class="brand-tagline">Avance de trésorerie express</div>
+        </div>
+      </div>
+      <button class="burger" id="burgerBtn" aria-label="Menu"><span class="line"></span></button>
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html">Accueil</a>
+        <a href="index.html#apropos">À propos</a>
+        <a href="simuler.html">Simuler</a>
+        <a href="simulateur.html#packs">Nos offres</a>
+        <a class="cta-small" href="demande.html">Demander un prêt</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- PACKS / OFFRES UNIQUEMENT -->
+  <section id="packs" class="packs-section">
+    <div class="container">
+      <h2>Nos offres disponibles</h2>
+
+      <div class="packs-grid">
+        <div class="pack-card">
+          <div class="pack-head">
+            <div class="pack-name">Avance caution 24h</div>
+            <div class="pack-desc">Durée fixe 24 heures</div>
+          </div>
+          <div class="pack-body">
+            <div class="pack-line"><span>Capital max</span><span>1 000 €</span></div>
+            <div class="pack-line"><span>Taux indicatif</span><span id="taux24Span">10 %</span></div>
+            <div class="pack-line"><span>Mise à disposition</span><span>immédiate*</span></div>
+          </div>
+          <a class="btn-primary full" href="demande.html?duree=24h">Choisir 24h</a>
+        </div>
+
+        <div class="pack-card">
+          <div class="pack-head">
+            <div class="pack-name">Avance caution 48h</div>
+            <div class="pack-desc">Durée fixe 48 heures</div>
+          </div>
+          <div class="pack-body">
+            <div class="pack-line"><span>Capital max</span><span>1 000 €</span></div>
+            <div class="pack-line"><span>Taux indicatif</span><span id="taux48Span">20 %</span></div>
+            <div class="pack-line"><span>Mise à disposition</span><span>immédiate*</span></div>
+          </div>
+          <a class="btn-primary full" href="demande.html?duree=48h">Choisir 48h</a>
+        </div>
+
+        <div class="pack-card" id="pack72">
+          <div class="pack-head">
+            <div class="pack-name">Avance caution 72h</div>
+            <div class="pack-desc">Durée fixe 72 heures</div>
+          </div>
+          <div class="pack-body">
+            <div class="pack-line"><span>Capital max</span><span>1 000 €</span></div>
+            <div class="pack-line"><span>Taux indicatif</span><span id="taux72Span">30 %</span></div>
+            <div class="pack-line"><span>Mise à disposition</span><span>immédiate*</span></div>
+          </div>
+          <a class="btn-primary full" href="demande.html?duree=72h">Choisir 72h</a>
+        </div>
+      </div>
+
+      <p class="packs-legal">
+        * Si jour ouvré • Le taux appliqué est fixé par Garant'is conformément aux dispositions légales.
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-col">
+        <div class="footer-brand">Garant'is</div>
+        <div class="footer-small">© 2025 Garant'is — Tous droits réservés</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Thème + burger + synchro taux + layout impair -->
+  <script>
+    // Thème
+    (function(){
+      const t = localStorage.getItem('garantisTheme') || 'green';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+
+    // Burger + overlay
+    (function(){
+      const burger = document.getElementById('burgerBtn');
+      const nav = document.getElementById('mainNav');
+      if(!burger || !nav) return;
+
+      let overlay = document.querySelector('.nav-overlay');
+      if(!overlay){
+        overlay = document.createElement('div');
+        overlay.className = 'nav-overlay';
+        document.body.appendChild(overlay);
+      }
+
+      function openMenu(){
+        nav.classList.add('open');
+        overlay.style.display='block';
+      }
+      function closeMenu(){
+        nav.classList.remove('open');
+        overlay.style.display='none';
+      }
+
+      burger.addEventListener('click', ()=>{
+        if(nav.classList.contains('open')) closeMenu();
+        else openMenu();
+      });
+
+      overlay.addEventListener('click', closeMenu);
+      nav.querySelectorAll('a').forEach(a=>a.addEventListener('click', closeMenu));
+    })();
+
+    // Appliquer les taux depuis la config admin si présente
+    (function(){
+      const raw = localStorage.getItem('garantisConfig');
+      try{
+        if(raw){
+          const c = JSON.parse(raw);
+          if(typeof c.taux24 === 'number'){
+            const el = document.getElementById('taux24Span');
+            if(el) el.textContent = c.taux24 + ' %';
+          }
+          if(typeof c.taux48 === 'number'){
+            const el = document.getElementById('taux48Span');
+            if(el) el.textContent = c.taux48 + ' %';
+          }
+          if(typeof c.taux72 === 'number'){
+            const el = document.getElementById('taux72Span');
+            if(el) el.textContent = c.taux72 + ' %';
+          }
+        }
+      }catch(e){
+        console.warn('Config admin invalide', e);
+      }
+      adjustPackLayout();
+    })();
+
+    function adjustPackLayout(){
+      const cards = document.querySelectorAll('.packs-grid .pack-card');
+      cards.forEach(c=>c.classList.remove('span-2'));
+      if(cards.length % 2 === 1 && window.innerWidth >= 800){
+        cards[cards.length-1].classList.add('span-2');
+      }
+    }
+    window.addEventListener('resize', adjustPackLayout);
+  </script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Garant'is</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    .nav-overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.4);
+      backdrop-filter:blur(2px);
+      z-index:80;
+      display:none;
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- Header / navbar -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-text">
+          <div class="brand-name">Garant'is</div>
+        </div>
+      </div>
+      <button class="burger" id="burgerBtn" aria-label="Menu">
+        <span class="line"></span>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html">Accueil</a>
+        <a href="#apropos">À propos</a>
+        <a href="simuler.html">Simuler</a>
+        <a href="simulateur.html#packs">Nos offres</a>
+        <a class="cta-small" href="demande.html">Demander un prêt</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero-section">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <h1>Besoin d’un prêt de caution rapide&nbsp;?<br/>Jusqu’à <span class="accent">1&nbsp;000&nbsp;€</span> rendus disponibles tout de suite</h1>
+        <p class="hero-sub">
+          Jusqu’à 1&nbsp;000&nbsp;€ par demande pour une caution de matériel, salle ou véhicule de location.
+          Garant'is vous avance le capital pour 24h, 48h ou 72h selon votre besoin.
+          Les frais sont réglés immédiatement lors de votre demande, les fonds sont mis à disposition
+          en jours ouvrés par mandat SEPA, puis récupérés au terme du délai choisi parmi les formules.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn-primary" href="simuler.html">Simuler mon coût</a>
+          <div class="hero-details">
+            <span>Fonds disponibles immédiatement (jours ouvrés)</span><span class="dot">•</span>
+            <span>Mandat SEPA signé</span><span class="dot">•</span>
+            <span>Paiement CB nominative</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 piliers -->
+  <section class="pillars-section">
+    <div class="container pillars-grid">
+      <div class="pillar-card">
+        <div class="pillar-title">Immédiat</div>
+        <div class="pillar-desc">Mise à disposition rapide des fonds, jours ouvrés.</div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-title">Sécurisé</div>
+        <div class="pillar-desc">Paiement CB nominative / virement + mandat SEPA.</div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-title">Transparent</div>
+        <div class="pillar-desc">Total dû affiché à l’avance. Pas de surprise.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A PROPOS = bloc légal -->
+  <section id="apropos" class="apropos-section">
+    <div class="container apropos-inner">
+      <div class="apropos-card">
+        <h2>À propos de Garant'is</h2>
+        <p>Garant'is SAS</p>
+        <p>SIREN 990&nbsp;323&nbsp;859 — Code APE 6619B</p>
+        <p>Siège social : 60 rue François 1er, 75008 Paris, FRANCE</p>
+        <p>Courtage en crédit et financement.</p>
+        <p>Sous réserve d’acceptation et de capital disponible.</p>
+        <div class="apropos-note">Service réservé aux personnes majeures.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER LÉGER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-col">
+        <div class="footer-brand">Garant'is</div>
+        <div class="footer-small">© 2025 Garant'is — Tous droits réservés</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Thème + menu -->
+  <script>
+    // Thème
+    (function(){
+      const t = localStorage.getItem('garantisTheme') || 'green';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+
+    // Burger + overlay (fermeture sur clic)
+    (function(){
+      const burger = document.getElementById('burgerBtn');
+      const nav = document.getElementById('mainNav');
+      if(!burger || !nav) return;
+
+      let overlay = document.querySelector('.nav-overlay');
+      if(!overlay){
+        overlay = document.createElement('div');
+        overlay.className = 'nav-overlay';
+        document.body.appendChild(overlay);
+      }
+
+      function openMenu(){
+        nav.classList.add('open');
+        overlay.style.display = 'block';
+      }
+      function closeMenu(){
+        nav.classList.remove('open');
+        overlay.style.display = 'none';
+      }
+
+      burger.addEventListener('click', () => {
+        if(nav.classList.contains('open')) closeMenu();
+        else openMenu();
+      });
+
+      overlay.addEventListener('click', closeMenu);
+
+      nav.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', closeMenu);
+      });
+    })();
+  </script>
+</body>
+</html>
